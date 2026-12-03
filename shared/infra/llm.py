@@ -1,7 +1,7 @@
 from langchain.chat_models import init_chat_model
 from langchain_core.language_models import BaseChatModel
 
-from shared.core.config import settings
+from ..core.config import settings
 
 
 def get_llm() -> BaseChatModel:

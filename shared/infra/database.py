@@ -3,8 +3,8 @@ from psycopg import AsyncConnection
 from psycopg.rows import DictRow, dict_row
 from psycopg_pool import AsyncConnectionPool
 
-from shared.core.config import settings
-from shared.core.logger import get_logger
+from ..core.config import settings
+from ..core.logger import get_logger
 
 logger = get_logger(__name__)
 
@@ -31,6 +31,11 @@ class DatabaseManager:
             saver = AsyncPostgresSaver(conn)
             await saver.setup()
         logger.info("[DB] PostgreSQL 풀 및 체크포인터 초기화 완료")
+
+    def get_pool(self) -> AsyncConnectionPool[AsyncConnection[DictRow]]:
+        if self.pool is None:
+            raise RuntimeError("DatabaseManager.initialize()가 먼저 호출되어야 합니다")
+        return self.pool
 
     async def close(self) -> None:
         if self.pool:

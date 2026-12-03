@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from mcp import ClientSession
 from mcp.client.sse import sse_client
 
-from shared.core.logger import get_logger
+from ..core.logger import get_logger
 
 logger = get_logger(__name__)
 

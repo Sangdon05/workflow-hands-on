@@ -2,9 +2,9 @@ from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from shared.core.exceptions import SharedException
-from shared.core.logger import get_logger
-from shared.core.schemas import APIResponse
+from .exceptions import SharedException
+from .logger import get_logger
+from .schemas import APIResponse
 
 logger = get_logger(__name__)
 
