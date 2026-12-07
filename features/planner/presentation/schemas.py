@@ -10,7 +10,7 @@ class CreatePlanRequest(BaseModel):
     prompt: str = Field(description="일정 요청 프롬프트")
 
 
-class MenualApprovalRequest(BaseModel):
+class ManualApprovalRequest(BaseModel):
     action: ApprovalAction = Field(description="심사 결정 (APPROVE, REJECT, MODIFY)")
     comment: str | None = Field(None, description="피드백 코멘트")
     override_budget: float | None = Field(None, description="수정 예산")

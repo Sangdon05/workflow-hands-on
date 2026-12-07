@@ -10,7 +10,7 @@ type ErrorType = dict[str, list[str]] | list[str] | Any
 class APIResponse[T](BaseModel):
     success: bool = Field(description="처리 성공 여부")
     code: str | None = Field(
-        None, description="비즈니스 식별 코드 (성공 시 OK, 실패 시 에러 코드"
+        None, description="비즈니스 식별 코드 (성공 시 OK, 실패 시 에러 코드)"
     )
     message: str | None = Field(None, description="설명 메시지")
     errors: ErrorType | None = Field(None, description="세부 오류 내용")
