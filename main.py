@@ -2,6 +2,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from features.marketting.presentation.routers.v1.router import (
+    router as marketing_router,
+)
 from features.planner.presentation.routers.v1.router import router as planner_router
 from features.planner.presentation.routers.v1.slack_router import router as slack_router
 from shared.core.exception_handlers import register_exception_handlers
@@ -29,5 +32,7 @@ app = FastAPI(
 register_exception_handlers(app)
 
 wire_dependencies(app)
+
 app.include_router(planner_router)
 app.include_router(slack_router)
+app.include_router(marketing_router)
