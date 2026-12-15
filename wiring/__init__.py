@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from shared.infra.database import db_manager
+from wiring.marketing import wire_marketing_dependencies
 from wiring.planner import wire_planner_dependancise
 
 
@@ -17,6 +18,8 @@ async def shutdown_infrastructure() -> None:
 def wire_dependencies(app: FastAPI) -> None:
     """모든 도메인의 DI 의존성 일괄 등록"""
     wire_planner_dependancise(app)
+
+    wire_marketing_dependencies(app)
 
 
 __all__ = [
