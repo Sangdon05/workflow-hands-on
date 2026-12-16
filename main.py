@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from features.business.presentation.routers.v1.router import router as business_router
 from features.marketting.presentation.routers.v1.router import (
     router as marketing_router,
 )
@@ -36,3 +37,4 @@ wire_dependencies(app)
 app.include_router(planner_router)
 app.include_router(slack_router)
 app.include_router(marketing_router)
+app.include_router(business_router)
